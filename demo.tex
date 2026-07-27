@@ -1,0 +1,332 @@
+\documentclass[]{beamerikz2}
+
+\usepackage[normalem]{ulem}
+
+\sBzTitle{\beamerikz demo}
+
+\sBzAuthor{\bf Michał Skrzypczak}
+
+\newcommand{\TikZ}{\ensuremath{\text{Ti{\it k}Z\xspace}}\xspace}
+
+% Shows the background coordinate system of a frame
+\newcommand{\coords}{
+	\path[draw, step=1.0, dashed, bzBlack!40, thin]
+		(-\bzPageWidth*0.5, -14.5) grid (+\bzPageWidth*0.5, 1);
+      	  
+	\path[draw, ultra thick, bzBlack!70] (0, -14.5) edge[-Latex] (0, 1.0);
+
+	\foreach \x in {-15,-10, -5, 0, 5, 10, 15} {
+		\path[draw, thin, bzGray!40] (\x, -14.5) -- (\x, 1.0);
+	}
+	  
+	\path[draw, ultra thick, bzBlack!60]
+		(-\bzPageWidth*0.5, 0.0) edge[-Latex] (+\bzPageWidth*0.5, 0.0);
+
+	\foreach \y in {0, -5, -10} {
+		\path[draw, thin, bzBlack!40]
+			(-\bzPageWidth*0.5, \y) -- (+\bzPageWidth*0.5, \y);
+	}
+}
+
+\tikzstyle{thm} = [bzC, circle, minimum size=2.5cm, inner sep=0mm, scale=1.5]
+
+\tikzstyle{imp} = [double distance=1mm, arrows = {-Latex[scale=2.0]}, bend left=20]
+
+% =============================================================================
+
+\begin{document}
+
+\begin{bzPlainFrame}
+\bzOn{
+	\iBzH[3]
+	\bzCenter[scale=3.0] {\beamerikz}
+	
+
+	\iBzH[3.5]
+	\bzCenter{\textsc{\bzAuthor}}
+
+	\bzCenter[scale=0.8] {University of Warsaw}
+}
+
+\bzOn{
+	\dBzH[5]
+	\bzCenter[scale=1.5]{\bf =}
+	\iBzH[0.1]
+	\bzCenter[scale=2.0]{\sout{Beamer} + \TikZ}
+}
+\end{bzPlainFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzIn{}{8}{
+	\coords
+}
+
+\iBzS
+
+\bzOn{
+	\node[thm] (m) at (+0,  -2) {Main};
+	\node[thm] (l) at (-5, -10) {Left};
+	\node[thm] (r) at (+5, -10) {Right};
+}
+
+\bzOn{
+	\draw (l) edge[imp] (m);
+	\draw (m) edge[imp] (r);
+	\draw (r) edge[imp] (l);
+}
+
+\foreach \ln in {1,...,5} {
+\bzOne{
+	\draw (l) edge[imp, bend left=140, looseness=\ln] (r);
+	\draw (m) edge[imp, bend left=140, looseness=\ln] (l);
+	\draw (r) edge[imp, bend left=140, looseness=\ln] (m);
+}
+}
+
+\iBzS
+
+\bzOn{
+	\draw (0, -7.25) circle (7.25);
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\bzCenter[bzEB]{Main results}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+	\bzTheorem{S. [2022]}{Programming in \TikZ is nice and easy!}
+}
+
+\bzOn{
+	\bzProof{Take a person $\lambda$ and consider the payoff function:}
+	\iBzH[0.5]
+	\bzCenter{$\bzEq{\int_{0}^{+\infty} \mathrm{sat}(\lambda, \delta_t)\ \mathrm{d}t}$.}
+	\iBzH[0.5]
+	\bzText{Clearly the value is maximised when $\delta_t\equiv \TikZ$.}
+}
+
+\bzOn{
+	\dBzH
+	\bzQed
+	\bzLine
+}
+
+\iBzH[0.5]
+
+\bzOn{
+	\bzCorollary{}{
+		You should try yourself!
+	}
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzIn[-1]{6}{7}{
+	\coords
+}
+
+\bzOn{
+	\bzCenter[bzEB]{Vertical alignment}
+}
+
+\bzOn{
+	\bzLeft{Use counters for positioning stuff!}
+}
+
+\bzOn{
+	\bzRight{After some text}
+}
+
+\bzOn{
+	\bzCenter{and even more\ldots}
+	\bzLeft{\ldots and a bit more!}
+}
+
+\iBzH
+
+\bzOn{
+	\draw (-6, \bzH) .. controls ++(+3, +3) and ++(-3, -3) .. (+6, \bzH);
+}
+
+\iBzS
+\iBzH[2]
+
+\bzOn{
+	\bzFact{}{The above curve is positioned relatively to the rest of the content.}
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\bzCenter[bzEB]{Nodes}
+}
+
+\bzOn{
+	\iBzH
+	\bzCenter[scale=2.0, rotate=30]{slooope}
+}
+
+\bzOn{
+	\iBzH[2]
+	\bzCenter{$\equiv$}
+}
+
+\bzOn{
+	\bzPrev{MSO formulae\ }
+}
+
+\bzOn{
+	\bzNext{\ non-det parity tree aut}
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\bzCenter[bzEB]{Moreover:}
+}
+
+\sBzHStep{1.5}
+
+\bzOn{
+	\bzList{various compilation modes}
+}
+
+\bzOn{
+	\bzList{configurable colour palettes}
+}
+
+\bzOn{
+	\bzList{nodes are referable by labels}
+}
+
+\bzOn{
+	\bzList{counter for controlling temporal content}
+}
+
+\bzOn{
+	\bzList{16:9 mode}
+}
+
+\bzOn{
+	\bzList{slide counter}
+}
+
+\bzOnly{
+	\draw ($(\bzLabel{\bzN}.east)+(0.5,0)$) edge[bend left=10, -Latex, ultra thick] (9.25, -14.5);
+}
+
+\bzOn{
+	\bzList{plain frames}
+}
+
+\bzOn{
+	\bzList{braces}
+}
+
+\bzOnly{
+	\bzBraceU{really?}
+}
+
+\bzOn{
+	\bzBlock[draw=none, fill=\bzCtext, opacity=0.4]{0.5}{0.5}
+	\bzBlock[]{0.5}{1.5}
+	\bzList{Beamer-like blocks}
+	\dBzH
+	\iBzH[1]
+	\bzText{If you really need them\ldots}
+}
+\end{bzFrame}
+
+% =============================================================================
+
+\end{document}

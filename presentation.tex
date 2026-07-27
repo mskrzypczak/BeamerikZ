@@ -1,0 +1,527 @@
+\documentclass[plain, wide, small, draft]{beamerikz2}
+
+\usepackage[normalem]{ulem}
+
+\sBzTitle{\beamerikz demo}
+
+\sBzAuthor{\bf Michał Skrzypczak}
+
+\newcommand{\TikZ}{\ensuremath{\text{Ti{\it k}Z\xspace}}\xspace}
+
+\tikzstyle{thm} = [bzC, circle, minimum size=2.5cm, inner sep=0mm, scale=1.5]
+
+\tikzstyle{imp} = [double distance=1mm, arrows = {-Latex[scale=2.0]}, bend left=20]
+
+\tikzstyle{dot} = [fill=black, circle, minimum size=3mm, inner sep=0mm]
+
+% =============================================================================
+
+\begin{document}
+
+
+
+
+
+% =============================================================================
+\begin{bzPlainFrame}
+\bzOn{
+	\bzGrid
+}
+
+\bzOne{
+	\node[dot] at (0,0) {};
+}
+
+\bzOne{
+	\node[dot] at (3,-2) {};
+}
+
+
+
+\bzOn{
+	\node[bzC] at (-2,-3) {$x+y$};
+}
+
+\bzOn{
+	\node[bzC] at (+2,-3) {$x+J$};
+}
+
+
+
+
+\bzOn{
+	\bzEval{\wid}{10}
+	
+	\foreach \i in {0,...,70} {
+		\bzEval{\s}{4 * exp(-\i/2)}
+		\bzEval{\x}{- exp(-\i/4)*\wid}
+		\bzEval{\y}{-2}
+		
+		\node[bzL, scale=\s] at (+\x, \y) {$\mathbf{\i}$};
+		\node[bzL, scale=\s] at (-\x, \y) {$\mathbf{\i}$};
+	}
+}
+
+
+
+
+
+
+\bzOn{
+	\bzEval{\wid}{9}
+	
+	\foreach \i in {0,...,20} {
+		\bzEval{\s}{3 * exp(-\i/5)}
+		\bzEval{\a}{exp(-\i/7)}
+		
+		\bzEval{\x}{8*sin(90*\a)}
+		\bzEval{\y}{-13+8*cos(90*\a)}
+		
+		\node[bzC, scale=\s] (r) at (+\x, \y) {$\mathbf{\i}$};
+		\node[bzC, scale=\s] (l) at (-\x, \y) {$\mathbf{\i}$};
+		% \draw (l) -- (r);
+	}
+}
+\end{bzPlainFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzPlainFrame}
+% \sBzHStep{2.0}
+
+\bzOn{
+	\bzCenter[bzEB]{Title}
+}
+
+\bzOn{
+	\bzLeft{\hl{Subtitle}}
+	\bzText{And contents}
+	% \bzText{And more contents}
+}
+
+\bzOn{
+	\foreach \x in {-10,...,10} {
+		\node[dot] at (\x, \bzH) {};
+	}
+	\iBzH
+}
+
+\bzOn{
+	\bzLeft{\hl{Another subtitle}}
+	\bzItem{Item 1}
+	\bzItem{And item 2}
+	\dBzH
+}
+
+\bzOn{
+	\draw (-5, \bzH-0.5) edge[bzBraceR] node{interesting!} ++(0, \bzHStep+1);
+}
+
+
+
+
+
+
+
+
+
+
+\dBzH[2 * \bzHStep]
+\sBzI{0}
+
+\bzOn{
+	\bzLeft{\hl{Yet another}}
+	\bzList{Item 1}
+	\bzList{And item 2}
+	\dBzH
+}
+
+\bzOn{
+	\draw (+5, \bzH-0.5) edge[bzBraceR] node{boring!} ++(0, \bzHStep+1);
+}
+
+
+
+
+
+\bzIn[-1]{}{\bzS-1}{
+	\bzGrid
+}
+
+\iBzS
+\end{bzPlainFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzPlainFrame}
+\bzOn{
+	\iBzH[3]
+	\bzCenter[scale=3.0] {\beamerikz}
+	
+
+	\iBzH[3.5]
+	\bzCenter{\textsc{\bzAuthor}}
+
+	\bzCenter[scale=0.8] {University of Warsaw}
+}
+
+\bzOn{
+	\dBzH[5]
+	\bzCenter[scale=1.5]{\bf =}
+	\iBzH[0.1]
+	\bzCenter[scale=2.0]{\sout{Beamer} + \TikZ}
+}
+\end{bzPlainFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	% \bzCenter[bzEB, scale=1.5]{Main results}
+	
+	\node[bzEB, scale=1.5] at (0, \bzH) {Main results};
+	\iBzH
+}
+
+\iBzH[0.5]
+
+\bzOn{
+	\bzTheorem{S. [2024]}{Programming in \TikZ is nice and easy!}
+}
+
+\bzOn{
+	\bzProof{Take a person $\lambda$ and consider the payoff function:}
+	\iBzH[0.5]
+	
+	\bzCenter{$\bzEq{\int_{0}^{+\infty} \mathrm{sat}(\lambda, \delta_t)\ \mathrm{d}t}$.}
+	
+	\iBzH[0.5]
+	\bzText{Clearly the value is maximised when $\delta_t\equiv \TikZ$.}
+}
+
+\bzOn{
+	\dBzH
+	\bzQed
+	\iBzH[0.5]
+	\bzLine
+}
+
+\iBzH[0.5]
+
+\bzOn{
+	\bzCorollary[scale=2.0]{Authors}{
+		You should try yourself!
+	}
+}
+
+\iBzH[0.5]
+
+\bzOn{
+	\bzProblem{}{
+		But how to integrate \TikZ with slides?
+	}
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\node[thm] (m) at (+0,  -2) {Main};
+	\node[thm] (l) at (-5, -10) {Left};
+	\node[thm] (r) at (+5, -10) {Right};
+}
+
+\bzOn{
+	\draw (l) edge[imp] (r);
+	\draw (m) edge[imp] (l);
+	\draw (r) edge[imp] (m);
+}
+
+\foreach \ln in {1,...,5} {
+\bzOne{
+	\draw (l) edge[imp, bend left=140, looseness=\ln] (r);
+	\draw (m) edge[imp, bend left=140, looseness=\ln] (l);
+	\draw (r) edge[imp, bend left=140, looseness=\ln] (m);
+}
+}
+
+\iBzS
+
+\bzOn{
+	\draw (0, -6.75) circle (7.25);
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}[show]
+\bzOn{
+	\bzCenter[bzEB]{Nodes are labelled}
+}
+\iBzH[4]
+
+\bzOn{
+	\bzCenter{\ which aligns them\ }
+}
+
+\bzOn{
+	\bzPrev{Node positioning}
+}
+
+\bzOn{
+	\bzNext{next to each other!}
+}
+\iBzH[4]
+\iBzI
+
+\bzOn{
+	\bzLeft{A relevant result which is funny}
+	\bzEvalInt{\labelL}{\bzN}
+}
+
+\bzOn{
+	\dBzH
+	\bzRight{An unrelevant result}
+	\bzEvalInt{\labelR}{\bzN}
+}
+
+\bzOn{
+	\draw
+		($(\bzLabel{\labelL}.east)+(+0.5,0)$) edge[bend left, ->]
+		($(\bzLabel{\labelR}.west)+(-0.5,0)$);
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\bzCenter[bzEB]{Slide counter (this frame number is \bzF)}
+}
+
+\bzOn{
+	\bzLeft{This is slide \bzS}
+}
+
+\bzOn{
+	\bzLeft{And this is slide \bzS}
+}
+
+\foreach \s in {0,...,3} {
+\bzOn{
+	\bzItem{and then \bzS}
+}
+}
+
+\bzIn{3}{5}{
+	\bzRight{it appears and disappears}
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\bzCenter[bzEB]{Nodes}
+}
+
+\bzOn{
+	\iBzH
+	\bzCenter[scale=2.0, rotate=30]{slooope}
+}
+
+\bzOn{
+	\iBzH[2]
+	\bzCenter{$\equiv$}
+}
+
+\bzOn{
+	\bzPrev{MSO formulae\ }
+}
+
+\bzOn{
+	\bzNext{\ non-det parity tree automata}
+}
+\end{bzFrame}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% =============================================================================
+
+\begin{bzFrame}
+\bzOn{
+	\bzCenter[bzEB]{Blocks (if you need them)}
+}
+
+\iBzH[4]
+
+\bzOn{
+	\bzBlock[fill=\bzCtext!40]{0.5}{0.5}
+	\bzBlock{0.5}{2.5}
+	
+	\bzCenter[bzEB]{Beamer-like blocks}
+}
+
+\bzOn{
+	\bzText{If you really need them\ldots}
+}
+
+\bzOn{
+	\bzText{or are desparete\ldots}
+}
+\end{bzFrame}
+
+% =============================================================================
+
+\end{document}
