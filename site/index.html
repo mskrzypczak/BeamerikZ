@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BeamerikZ — LaTeX class for presentations combining Beamer and TikZ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BeamerikZ: a LaTeX class that enables to create Beamer presentations easily incorporating TikZ features. Manual, examples and download.">
+  <style>
+    :root { --fg: #111; --bg: #fff; --muted: #666; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+    body { font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+           max-width: 760px; margin: 2.5rem auto; padding: 0 1rem; }
+    header h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
+    header p  { margin: 0 0 1.25rem; color: var(--muted); }
+    header img, header h1 { display: inline-block; vertical-align: middle; }
+    .card { border: 1px solid #ddd; padding: 1rem 1.25rem; border-radius: .5rem; margin: 1rem 0; }
+    .card h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+    summary { cursor: pointer; }
+    summary h2 { display: inline; }
+    ul { padding-left: 1.25rem; }
+    .list { list-style: none; margin: .5rem 0 0; padding: 0; }
+    li { margin: .5rem 0; }
+    a { color: inherit; text-decoration: underline; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: .9375rem; }
+    code { background: #f5f5f5; padding: .1rem .3rem; border-radius: .25rem; }
+    pre { background: #f5f5f5; padding: .75rem 1rem; border-radius: .25rem; overflow-x: auto; font-size: .875rem; tab-size: 4; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="files/logo.png" alt="LOGO" width="100" height="100">
+    <h1>BeamerikZ = <a target="_blank" href="https://github.com/josephwright/beamer">Beamer</a>
+        + <a target="_blank" href="https://texample.net/">Ti<i>k</i>Z</a></h1>
+    <p>BeamerikZ is a <a target="_blank" href="https://en.wikipedia.org/wiki/LaTeX">LaTeX</a> class that enables to create
+       <a target="_blank" href="https://github.com/josephwright/beamer">Beamer</a> presentations easily incorporating
+       <a target="_blank" href="https://texample.net/">Ti<i>k</i>Z</a> features.</p>
+  </header>
+
+  <section class="card">
+    <h2>Example</h2>
+<pre>
+PLACEHOLDER_minimal.tex
+</pre>
+  </section>
+
+  <section class="card">
+    <h2>Quick Start Guide</h2>
+    <ul>
+      <li>download the <a download href="files/BeamerikZ.zip">package</a> and unpack it</li>
+      <li>build <a download href="files/example.tex"><code>example.tex</code></a>
+          using <code>pdflatex</code>
+          (execute <code>pdflatex example.tex</code>)</li>
+      <li>open the new file <code>example.pdf</code>
+          and compare it with the content of <code>example.tex</code></li>
+      <li>to start creating your own presentation, you may begin with
+          <a download href="files/template.tex"><code>template.tex</code></a></li>
+      <li><a download href="files/manual.pdf"><code>manual.pdf</code></a>
+          provides a steady introduction to all the features of the class</li>
+    </ul>
+    <p>The only file needed by the class is
+       <a download href="files/beamerikz2.cls"><code>beamerikz2.cls</code></a>
+       that should be placed in the current directory of your <code>*.tex</code> file!</p>
+  </section>
+
+  <section class="card">
+    <h2>Download</h2>
+    <ul class="list">
+      <li><a download href="files/manual.pdf"><code>manual.pdf</code></a></li>
+      <li><a download href="files/beamerikz2.cls"><code>beamerikz2.cls</code></a></li>
+      <li><a download href="files/template.tex"><code>template.tex</code></a></li>
+      <li><a download href="files/BeamerikZ.zip"><code>BeamerikZ.zip</code></a></li>
+      <li><a download href="files/BeamerikZ.tar.gz"><code>BeamerikZ.tar.gz</code></a></li>
+      <li><a href="https://github.com/mskrzypczak/BeamerikZ">github.com/mskrzypczak/BeamerikZ</a> —
+          the repository with all the files and their history.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Features</h2>
+    <ul>
+      <li>each frame is a single Ti<i>k</i>Z picture!</li>
+      <li>fixed coordinate system</li>
+      <li>draw what you like and how you like</li>
+      <li>automatic control over Height and Indent of text, see <code>\bzH</code> and <code>\bzI</code></li>
+      <li>referable nodes, see <code>\bzLabel{\bzN}</code></li>
+      <li>rich control over (dis)appearing content (like Beamer's <code>\onslide&lt; - &gt;</code>), see <code>\bzS</code></li>
+      <li>lists, itemizes, theorems, proofs, etc</li>
+      <li>multiple compilation modes (faster development)</li>
+      <li>16:9 aspect ratio support</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Donate</h2>
+    <p>If you find BeamerikZ useful, please consider a <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=J4J6KJ4KZ3VMN&amp;currency_code=EUR&amp;source=url"
+       target="_blank" class="donate" title="Tip the creator of BeamerikZ!">donation</a>.</p>
+  </section>
+
+  <details class="card" id="upgrade.txt">
+    <summary><h2>Upgrade from the previous version</h2></summary>
+<pre>
+PLACEHOLDER_upgrade.txt
+</pre>
+  </details>
+
+  <details class="card" id="BeamerikZ">
+    <summary><h2>beamerikz2.cls</h2></summary>
+<pre>
+PLACEHOLDER_beamerikz2.cls
+</pre>
+  </details>
+
+  <footer>
+    <div><a href="https://www.mimuw.edu.pl/~mskrzypczak/">Michał Skrzypczak</a> — see also the other
+         <a href="https://www.mimuw.edu.pl/~mskrzypczak/projects/">projects</a></div>
+    <div>Built from <code>mskrzypczak/BeamerikZ</code> via GitHub Actions.</div>
+    <div>Last updated: <time id="last-updated">PLACEHOLDER_DATETIME</time></div>
+  </footer>
+</body>
+</html>

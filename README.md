@@ -1,0 +1,63 @@
+# BeamerikZ — Beamer + TikZ
+
+BeamerikZ is a LaTeX class that enables to create Beamer presentations easily incorporating TikZ features.
+
+- **Website:** https://mskrzypczak.github.io/BeamerikZ/
+- **Manual:** https://mskrzypczak.github.io/BeamerikZ/files/manual.pdf
+- **Download** (class, manual and examples in one folder): https://mskrzypczak.github.io/BeamerikZ/files/BeamerikZ.zip
+
+---
+
+## Quick start
+
+```latex
+\documentclass{beamerikz2}             % defines the document to be BeamerikZ
+
+\begin{document}
+\begin{bzFrame}                        % the only frame of that document
+\bzOn{                                 % content to appear first
+    \bzCenter{Welcome \beamerikz!}     % a centered text
+}
+\end{bzFrame}
+\end{document}
+```
+
+The only file needed by the class is `beamerikz2.cls` that should be placed in the current directory
+of your `*.tex` file!
+
+```bash
+# build locally (requires latexmk); the PDF lands in build/
+latexmk manual.tex
+# or plain pdflatex:
+pdflatex example.tex
+```
+
+## Files
+
+```
+.
+├── beamerikz2.cls               # the LaTeX class
+├── manual.tex                   # the manual of the class
+├── example.tex                  # a commented example presentation
+├── minimal.tex                  # the smallest presentation
+├── template.tex                 # a starting point for your own presentation
+├── logo.png                     # logo used by template.tex and manual.tex
+├── upgrade.txt                  # how to upgrade from the previous version of the class
+├── demo.tex, presentation.tex   # further demo presentations, not part of the bundle
+├── .latexmkrc                   # latexmk config (output to build/), also used by the workflow
+├── site/index.html              # the website
+└── .github/workflows/latex.yml  # GitHub Actions: build & publish
+```
+
+## GitHub Actions
+
+On every **push** and **pull request**:
+- Builds PDFs from `manual.tex`, `example.tex`, `minimal.tex` and `template.tex`
+- Bundles the class, the manual, the examples and the logo into `BeamerikZ.zip` and `BeamerikZ.tar.gz`
+- Uploads the PDFs as build artifacts
+- Publishes the website and the files to **GitHub Pages** (from `main` only)
+
+### Badges
+[![Build LaTeX](https://github.com/mskrzypczak/BeamerikZ/actions/workflows/latex.yml/badge.svg)](https://github.com/mskrzypczak/BeamerikZ/actions/workflows/latex.yml)
+
+> In a fork, go to **Settings → Pages** and ensure “Build and deployment” is set to **GitHub Actions**.
