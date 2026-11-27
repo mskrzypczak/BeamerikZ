@@ -28,8 +28,8 @@ of your `*.tex` file!
 ```bash
 # build locally (requires latexmk); the PDF lands in build/
 latexmk manual.tex
-# or plain pdflatex:
-pdflatex example.tex
+# or plain pdflatex, twice (the second run fills in the number of frames):
+pdflatex example.tex && pdflatex example.tex
 ```
 
 ## Files
