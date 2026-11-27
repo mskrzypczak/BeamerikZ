@@ -342,7 +342,10 @@
 % shows the given content for two steps and increases \bzS
 \newcommand{\bzTwo}[2][0]{\bzIn[#1]{\bzS}{\bzS+1}{#2}\iBzS}
 
-% shows the given content for one steps and waits for it to vanish - 
+% shows the given content for three steps and increases \bzS
+\newcommand{\bzThr}[2][0]{\bzIn[#1]{\bzS}{\bzS+2}{#2}\iBzS}
+
+% shows the given content for one step and waits for it to vanish - 
 % increases \bzS by two
 \newcommand{\bzOnly}[2][0]{\bzIn[#1]{\bzS}{\bzS}{#2}\iBzS\iBzS}
 
@@ -733,7 +736,7 @@
 	decoration={brace, amplitude=\bzUseScale * 0.15mm},
 	decorate]
 
-% upper brace
+% under brace
 \tikzstyle{bzBraceU} = [bzBrace,
 	decoration={mirror},
 	every node/.style={anchor=mid     , yshift=\bzUseScale * -0.40mm}]
