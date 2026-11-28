@@ -47,6 +47,7 @@ jobs:
             example.tex
             minimal.tex
             template.tex
+            presentation.tex
           latexmk_use_lualatex: false
           latexmk_use_xelatex: false
 
@@ -59,6 +60,16 @@ jobs:
           zip -r BeamerikZ.zip BeamerikZ
           mv BeamerikZ dist/files
           mv BeamerikZ.tar.gz BeamerikZ.zip dist/files/
+
+      # Pictures of the frames shown on the page
+      - name: Convert three frames of the presentation to PNG
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          cp build/presentation.pdf dist/files/
+          for p in 3 4 5; do
+            pdftoppm -png -scale-to-x 600 -scale-to-y -1 -f $p -l $p -singlefile build/presentation.pdf dist/files/presentation-$p
+          done
 
       # Make PDFs downloadable from the run page
       - name: Upload artifact (PDFs)

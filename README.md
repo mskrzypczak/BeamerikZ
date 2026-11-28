@@ -45,15 +45,16 @@ pdflatex example.tex && pdflatex example.tex
 ├── upgrade.txt                  # how to upgrade from the previous version of the class
 ├── demo.tex, presentation.tex   # further demo presentations, not part of the bundle
 ├── .latexmkrc                   # latexmk config (output to build/), also used by the workflow
-├── site/index.html              # the website
+├── site/index.html              # the website, styled by https://mskrzypczak.github.io/style.css
 └── .github/workflows/latex.yml  # GitHub Actions: build & publish
 ```
 
 ## GitHub Actions
 
 On every **push** and **pull request**:
-- Builds PDFs from `manual.tex`, `example.tex`, `minimal.tex` and `template.tex`
+- Builds PDFs from `manual.tex`, `example.tex`, `minimal.tex`, `template.tex` and `presentation.tex`
 - Bundles the class, the manual, the examples and the logo into `BeamerikZ.zip` and `BeamerikZ.tar.gz`
+- Converts three frames of `presentation.pdf` into the pictures shown on the website
 - Uploads the PDFs as build artifacts
 - Publishes the website and the files to **GitHub Pages** (from `main` only)
 

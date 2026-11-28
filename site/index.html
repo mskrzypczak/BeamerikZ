@@ -5,46 +5,40 @@
   <title>BeamerikZ — LaTeX class</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BeamerikZ: a LaTeX class that enables to create Beamer presentations easily incorporating TikZ features. Manual, examples and download.">
+  <link rel="stylesheet" href="https://mskrzypczak.github.io/style.css">
   <style>
-    :root { --fg: #111; --bg: #fff; --muted: #666; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
-    body { font: 16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
-           max-width: 800px; margin: 2.5rem auto; padding: 0 1rem; }
-    header h1 { font-size: 1.8rem; margin: 0 0 .25rem; }
-    header p  { margin: 0 0 1.25rem; color: var(--muted); }
-    header img, header h1 { display: inline-block; vertical-align: middle; }
-    .card { border: 1px solid #ddd; padding: 1rem 1.25rem; border-radius: .5rem; margin: 1rem 0; }
-    .card h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
-    summary { cursor: pointer; }
-    summary h2 { display: inline; }
-    ul { padding-left: 1.25rem; }
-    .list { list-style: none; margin: .5rem 0 0; padding: 0; }
-    li { margin: .5rem 0; }
-    a { color: inherit; text-decoration: underline; }
-    footer { margin-top: 2rem; color: var(--muted); font-size: .9375rem; }
-    code { background: #f5f5f5; padding: .1rem .3rem; border-radius: .25rem; }
-    pre { background: #f5f5f5; padding: .75rem 1rem; border-radius: .25rem; overflow-x: auto; font-size: .875rem; tab-size: 4; }
+    :root { --accent: #8b1e3f; }
   </style>
 </head>
 <body>
   <header>
-    <img src="files/logo.png" alt="LOGO" width="100" height="100">
+    <img class="logo" src="files/logo.png" alt="LOGO" width="56" height="56">
     <h1>BeamerikZ = <a target="_blank" href="https://github.com/josephwright/beamer">Beamer</a>
         + <a target="_blank" href="https://texample.net/">Ti<i>k</i>Z</a></h1>
     <p>BeamerikZ is a <a target="_blank" href="https://en.wikipedia.org/wiki/LaTeX">LaTeX</a> class that enables to create
        <a target="_blank" href="https://github.com/josephwright/beamer">Beamer</a> presentations easily incorporating
        <a target="_blank" href="https://texample.net/">Ti<i>k</i>Z</a> features.</p>
+    <nav>
+      <a download href="files/BeamerikZ.zip">Download</a>
+      <a href="files/manual.pdf">Manual</a>
+      <a href="https://github.com/mskrzypczak/BeamerikZ">GitHub</a>
+    </nav>
+    <div class="pages">
+      <a href="files/presentation.pdf#page=3"><img src="files/presentation-3.png" alt="Frame 3 of presentation.pdf" width="600" height="375"></a>
+      <a href="files/presentation.pdf#page=4"><img src="files/presentation-4.png" alt="Frame 4 of presentation.pdf" width="600" height="375"></a>
+      <a href="files/presentation.pdf#page=5"><img src="files/presentation-5.png" alt="Frame 5 of presentation.pdf" width="600" height="375"></a>
+    </div>
   </header>
+  <p class="caption">Frames from <a href="files/presentation.pdf">presentation.pdf</a></p>
 
-  <section class="card">
+  <section>
     <h2>Example</h2>
 <pre>
 PLACEHOLDER_minimal.tex
 </pre>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Quick Start Guide</h2>
     <ul>
       <li>download the <a download href="files/BeamerikZ.zip">package</a> and unpack it</li>
@@ -63,7 +57,7 @@ PLACEHOLDER_minimal.tex
        that should be placed in the current directory of your <code>*.tex</code> file!</p>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Download</h2>
     <ul class="list">
       <li><a download href="files/manual.pdf"><code>manual.pdf</code></a></li>
@@ -76,7 +70,7 @@ PLACEHOLDER_minimal.tex
     </ul>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Features</h2>
     <ul>
       <li>each frame is a single Ti<i>k</i>Z picture!</li>
@@ -91,20 +85,20 @@ PLACEHOLDER_minimal.tex
     </ul>
   </section>
 
-  <section class="card">
+  <section>
     <h2>Donate</h2>
     <p>If you find BeamerikZ useful, please consider a <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&amp;business=J4J6KJ4KZ3VMN&amp;currency_code=EUR&amp;source=url"
        target="_blank" class="donate" title="Tip the creator of BeamerikZ!">donation</a>.</p>
   </section>
 
-  <details class="card" id="upgrade.txt">
+  <details id="upgrade.txt">
     <summary><h2>Upgrade from the previous version</h2></summary>
 <pre>
 PLACEHOLDER_upgrade.txt
 </pre>
   </details>
 
-  <details class="card" id="BeamerikZ">
+  <details id="BeamerikZ">
     <summary><h2>beamerikz2.cls</h2></summary>
 <pre>
 PLACEHOLDER_beamerikz2.cls
