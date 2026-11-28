@@ -46,6 +46,7 @@ pdflatex example.tex && pdflatex example.tex
 ├── demo.tex, presentation.tex   # further demo presentations, not part of the bundle
 ├── .latexmkrc                   # latexmk config (output to build/), also used by the workflow
 ├── site/index.html              # the website, styled by https://mskrzypczak.github.io/style.css
+├── site/favicon.png             # the icon of the website
 └── .github/workflows/latex.yml  # GitHub Actions: build & publish
 ```
 
