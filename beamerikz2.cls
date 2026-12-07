@@ -6,7 +6,19 @@
 %
 % With help of dr Szczepan Hummel and comments from dr Filip Mazowiecki!
 %
-% Propagate with preservation of the above info.
+% Copyright 2016-2026 Michal Skrzypczak
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3c
+% of this license or (at your option) any later version.
+% The latest version of this license is in
+%   https://www.latex-project.org/lppl.txt
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `author-maintained'.
+%
+% This work consists of the file beamerikz2.cls.
 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{beamerikz2}[2023/08/30 BeamerikZ 2 class]

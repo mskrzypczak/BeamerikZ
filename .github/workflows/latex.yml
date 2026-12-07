@@ -55,7 +55,7 @@ jobs:
       - name: Bundle the class with the manual and the examples
         run: |
           mkdir BeamerikZ
-          cp beamerikz2.cls example.tex manual.tex minimal.tex template.tex upgrade.txt logo.png build/manual.pdf BeamerikZ/
+          cp LICENSE beamerikz2.cls example.tex manual.tex minimal.tex template.tex upgrade.txt logo.png build/manual.pdf BeamerikZ/
           tar czf BeamerikZ.tar.gz BeamerikZ
           zip -r BeamerikZ.zip BeamerikZ
           mv BeamerikZ dist/files
